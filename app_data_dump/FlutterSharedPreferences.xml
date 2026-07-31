@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="flutter.app_pin_enabled" value="false" />
+    <string name="flutter.app_locale">en</string>
+    <boolean name="flutter.isDarkMode" value="true" />
+    <boolean name="flutter.apply_app_language_to_bills" value="false" />
+    <boolean name="flutter.reminders_enabled" value="false" />
+    <long name="flutter.thermal_paper_width" value="80" />
+</map>

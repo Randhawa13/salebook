@@ -1,0 +1,16 @@
+{
+  "name": "salebook-payment-api",
+  "version": "1.0.0",
+  "description": "Payment verification and subscription activation backend for Salebook",
+  "main": "api/activate.js",
+  "scripts": {
+    "start": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.0.0"
+  },
+  "devDependencies": {
+    "vercel": "^33.0.0"
+  }
+}
