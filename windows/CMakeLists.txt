@@ -2,6 +2,10 @@
 cmake_minimum_required(VERSION 3.14)
 project(salebook LANGUAGES CXX)
 
+# Allow third-party CMakeLists (e.g. firebase_cpp_sdk) that still declare
+# cmake_minimum_required(VERSION < 3.5) to configure under modern CMake.
+set(CMAKE_POLICY_VERSION_MINIMUM 3.5 CACHE STRING "")
+
 # The name of the executable created for the application. Change this to change
 # the on-disk name of your application.
 set(BINARY_NAME "salebook")
