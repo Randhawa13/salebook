@@ -7,7 +7,12 @@ on:
 
 jobs:
   build:
-    runs-on: windows-latest
+    # windows-2022 (VS 2022 / MSVC 14.3x) is the last runner where the bundled
+    # Flutter plugins (firebase_auth, permission_handler_windows, ...) still
+    # compile cleanly. windows-latest currently ships VS 2026 / MSVC 14.51
+    # which breaks std::variant in firebase_auth and deprecates
+    # <experimental/coroutine> used by permission_handler_windows.
+    runs-on: windows-2022
 
     steps:
       - name: Checkout
