@@ -1,9 +1,10 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:hive/hive.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../core/stubs/firebase_auth_stub.dart';
 
 import '../../data/local/backup_dirty_tracker.dart';
 import '../../data/local/database_service.dart';

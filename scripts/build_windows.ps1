@@ -40,30 +40,27 @@ flutter gen-l10n
 if ($LASTEXITCODE -ne 0) { throw "flutter gen-l10n failed" }
 
 # --- Strip firebase_auth ----------------------------------------------------
-# firebase_auth 5.2.0's Windows plugin fails to compile on MSVC 14.3x+
-# (std::variant error in encodable_value.h). The package is optional for
-# Windows users — they can use the app fully offline. We remove it from the
-# generated plugin lists before invoking flutter build.
+# firebase_auth is no longer a direct dep — the dart code uses the local
+# stub in lib/core/stubs/firebase_auth_stub.dart, which is platform-neutral
+# and never requires the firebase_auth native plugin. Nothing to strip
+# here, but we keep the placeholder so the step count below is stable.
 $pluginsCmake = Join-Path $repoRoot "windows/flutter/generated_plugins.cmake"
 $registrantCc = Join-Path $repoRoot "windows/flutter/generated_plugin_registrant.cc"
 
-Step "4/7 Stripping firebase_auth from generated plugin files"
+Step "4/7 Verifying firebase_auth is not in the Windows plugin list"
 if (Test-Path $pluginsCmake) {
-    (Get-Content $pluginsCmake) |
-        Where-Object { $_ -notmatch 'firebase_auth' } |
-        Set-Content $pluginsCmake
-    Ok "  cleaned $pluginsCmake"
-} else {
-    Warn "  $pluginsCmake not found (run flutter build once first to generate it)"
+    if (Select-String -Path $pluginsCmake -Pattern 'firebase_auth' -Quiet) {
+        Warn "  $pluginsCmake still mentions firebase_auth (unexpected)."
+    } else {
+        Ok "  $pluginsCmake is clean."
+    }
 }
-
 if (Test-Path $registrantCc) {
-    (Get-Content $registrantCc) |
-        Where-Object { $_ -notmatch 'firebase_auth' } |
-        Set-Content $registrantCc
-    Ok "  cleaned $registrantCc"
-} else {
-    Warn "  $registrantCc not found (run flutter build once first to generate it)"
+    if (Select-String -Path $registrantCc -Pattern 'firebase_auth' -Quiet) {
+        Warn "  $registrantCc still mentions firebase_auth (unexpected)."
+    } else {
+        Ok "  $registrantCc is clean."
+    }
 }
 
 Step "5/7 flutter build windows --release"

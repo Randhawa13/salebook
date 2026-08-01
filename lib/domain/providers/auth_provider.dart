@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../core/stubs/firebase_auth_stub.dart';
 import '../services/account_switch_service.dart';
 import '../services/auth_service.dart';
 import 'company_provider.dart';

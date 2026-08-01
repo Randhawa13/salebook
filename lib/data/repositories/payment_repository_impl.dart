@@ -3,9 +3,9 @@ import 'dart:convert';
 import 'dart:developer';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:http/http.dart' as http;
 import '../../core/constants/payment_config.dart';
+import '../../core/stubs/firebase_auth_stub.dart';
 import '../../data/models/subscription_payment_model.dart';
 import '../../domain/repositories/payment_repository.dart';
 import '../../domain/services/payment_session.dart';

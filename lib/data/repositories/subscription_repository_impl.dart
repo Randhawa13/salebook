@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
+import '../../core/stubs/firebase_auth_stub.dart';
 import '../../data/models/user_subscription_model.dart';
 import '../../domain/providers/subscription_provider.dart';
 import '../../domain/repositories/subscription_repository.dart';

@@ -1,6 +1,7 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+
+import '../../core/stubs/firebase_auth_stub.dart';
 
 /// Lightweight signed-in user details backed by Firebase Authentication.
 class AppUser {
@@ -125,6 +126,6 @@ class AuthService {
     id: user.uid,
     displayName: user.displayName,
     email: user.email,
-    photoUrl: user.photoURL,
+    photoUrl: user.photoUrl,
   );
 }
