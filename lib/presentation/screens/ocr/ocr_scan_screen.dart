@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/constants/app_radius.dart';
 import '../../../core/country/country_registry.dart';
 import '../../../core/utils/currency_formatter.dart';
+import '../../../core/utils/platform_info.dart';
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -156,6 +157,12 @@ class _OcrScanScreenState extends ConsumerState<OcrScanScreen> {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
 
+    // On desktop platforms, on-device OCR is not available — present a
+    // clear message and a shortcut to manual purchase entry.
+    if (!PlatformInfo.isMobile) {
+      return _buildDesktopUnavailable(theme, l10n);
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.scanBillInvoice),
@@ -203,6 +210,67 @@ class _OcrScanScreenState extends ConsumerState<OcrScanScreen> {
                 ),
               ),
             ),
+    );
+  }
+
+  Widget _buildDesktopUnavailable(ThemeData theme, AppLocalizations l10n) {
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.scanBillInvoice)),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 480),
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Icon(
+                  Icons.document_scanner_outlined,
+                  size: 64,
+                  color: theme.colorScheme.primary,
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  l10n.ocrDesktopHelpTitle,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.headlineSmall!
+                      .copyWith(fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  l10n.ocrDesktopHelpBody,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyMedium,
+                ),
+                const SizedBox(height: 24),
+                Text(
+                  l10n.ocrUnsupportedOnPlatform,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodySmall
+                      ?.copyWith(color: theme.colorScheme.outline),
+                ),
+                const SizedBox(height: 24),
+                FilledButton.icon(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const CreatePurchaseScreen(),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.edit_note_rounded),
+                  label: Text(l10n.createPurchase),
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(48),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 

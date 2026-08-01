@@ -58,7 +58,7 @@ dependencies:
   # Thermal Printer
   bluetooth_print: ^4.3.0
 
-  # OCR
+  # OCR (mobile only — see lib/core/utils/ocr_service.dart)
   google_mlkit_text_recognition: ^0.14.0
 
   # Authentication

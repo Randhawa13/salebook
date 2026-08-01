@@ -4845,6 +4845,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please accept the terms and conditions to continue'**
   String get pleaseAcceptTerms;
+
+  /// No description provided for @networkPrinter.
+  ///
+  /// In en, this message translates to:
+  /// **'Network Printer'**
+  String get networkPrinter;
+
+  /// No description provided for @printerHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Printer IP / Hostname'**
+  String get printerHost;
+
+  /// No description provided for @printerPort.
+  ///
+  /// In en, this message translates to:
+  /// **'Port'**
+  String get printerPort;
+
+  /// No description provided for @printerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Label (optional)'**
+  String get printerLabel;
+
+  /// No description provided for @desktopPrinterHelpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Desktop Thermal Printing'**
+  String get desktopPrinterHelpTitle;
+
+  /// No description provided for @desktopPrinterHelpBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Most desktop receipt printers (Epson, Star, generic 58/80mm) accept ESC/POS over raw TCP. Enter the printer\'s IP address — the default port is 9100. Make sure the printer is on the same network as this computer.'**
+  String get desktopPrinterHelpBody;
+
+  /// No description provided for @barcodeScannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan Barcode'**
+  String get barcodeScannerTitle;
+
+  /// No description provided for @barcodeScannerUsbHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Plug a USB barcode scanner into your computer, then click in the field below and scan. The value will be detected automatically.'**
+  String get barcodeScannerUsbHint;
+
+  /// No description provided for @barcodeScannerFocusField.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan here'**
+  String get barcodeScannerFocusField;
+
+  /// No description provided for @barcodeScannerManualEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the barcode and press Enter.'**
+  String get barcodeScannerManualEntry;
+
+  /// No description provided for @barcodeScannerUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera scanning is not available on this platform. Use a USB scanner or type the code manually.'**
+  String get barcodeScannerUnsupported;
+
+  /// No description provided for @barcodeDetected.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected: {code}'**
+  String barcodeDetected(Object code);
+
+  /// No description provided for @ocrUnsupportedOnPlatform.
+  ///
+  /// In en, this message translates to:
+  /// **'On-device OCR is not available on this platform. Use a mobile device to scan receipts with the camera, or enter the details manually.'**
+  String get ocrUnsupportedOnPlatform;
+
+  /// No description provided for @ocrInitializeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'OCR engine failed to start: {error}'**
+  String ocrInitializeFailed(Object error);
+
+  /// No description provided for @ocrDesktopHelpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt scanning'**
+  String get ocrDesktopHelpTitle;
+
+  /// No description provided for @ocrDesktopHelpBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a photo of the receipt — the on-device OCR engine extracts the text and matches it to the purchase fields. Use the crop tool to focus on a single line for higher accuracy.'**
+  String get ocrDesktopHelpBody;
 }
 
 class _AppLocalizationsDelegate

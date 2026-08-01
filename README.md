@@ -47,10 +47,26 @@ get the build artifact without making a release.
 
 ### Notes for Windows users
 
-- Bluetooth printing (`bluetooth_print`), OCR (`google_mlkit_text_recognition`)
-  and the mobile barcode scanner (`mobile_scanner`) are mobile-only and not
-  available on Windows. The app detects desktop platforms and hides the
-  relevant UI entries.
+- **Thermal printing** — Mobile uses Bluetooth (`bluetooth_print`). On
+  Windows the printer screen shows a network form instead: enter the
+  thermal printer's IP address and port (default 9100). SaleBook sends
+  raw ESC/POS over TCP, which all common desktop receipt printers
+  (Epson, Star, generic 58/80mm with LAN/WiFi) support out of the box.
+  The same print job is generated for both backends — see
+  `lib/core/utils/escpos_builder.dart` and
+  `lib/core/utils/network_escpos_printer.dart`.
+- **Barcode scanning** — Mobile uses the camera (`mobile_scanner`). On
+  Windows the screen shows a focused text field that captures either
+  typed input or USB HID barcode-scanner keystrokes (most desktop
+  barcode scanners emulate a keyboard and send a trailing Enter). Just
+  click in the field and scan.
+- **OCR / bill scanning** — Mobile uses ML Kit
+  (`google_mlkit_text_recognition`). On Windows the screen shows a
+  "use a mobile device" message and a shortcut to manual purchase
+  entry. Desktop OCR is intentionally not bundled to keep the
+  Windows build fast (Tesseract via FFI adds a 10+ minute compile
+  from source on first build and the keyboard is faster than OCR
+  for desktop users).
 - `pdf`, `printing`, `excel`, `share_plus`, `url_launcher`, `path_provider`,
   `shared_preferences`, `connectivity_plus`, and `cloud_firestore` are all
   fully supported on Windows.
@@ -72,9 +88,19 @@ lib/
   app.dart            # MaterialApp + theme + l10n
   main.dart           # entry point, Firebase init, Hive init
   core/               # constants, utils, country config
+    utils/
+      platform_info.dart         # mobile/desktop detection
+      thermal_printer_service.dart  # Bluetooth (mobile) / network (desktop)
+      network_escpos_printer.dart   # raw TCP ESC/POS backend
+      escpos_builder.dart           # builds ESC/POS byte streams
+      ocr_service.dart              # OcrService abstraction
   data/               # Hive models + repository
   domain/             # Riverpod providers + services
   presentation/       # screens, dialogs, widgets
+    screens/
+      printer/bluetooth_printer_screen.dart  # mobile BT / desktop network
+      products/barcode_scanner_screen.dart   # mobile camera / desktop USB HID
+      ocr/ocr_scan_screen.dart               # mobile ML Kit / desktop info
   routes/             # named routes
   generated/          # l10n (committed)
 windows/              # Windows desktop runner

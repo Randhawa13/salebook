@@ -2473,4 +2473,61 @@ class AppLocalizationsPa extends AppLocalizations {
   @override
   String get pleaseAcceptTerms =>
       'ਜਾਰੀ ਰੱਖਣ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਨਿਯਮ ਅਤੇ ਸ਼ਰਤਾਂ ਨੂੰ ਸਵੀਕਾਰ ਕਰੋ';
+
+  @override
+  String get networkPrinter => 'Network Printer';
+
+  @override
+  String get printerHost => 'Printer IP / Hostname';
+
+  @override
+  String get printerPort => 'Port';
+
+  @override
+  String get printerLabel => 'Label (optional)';
+
+  @override
+  String get desktopPrinterHelpTitle => 'Desktop Thermal Printing';
+
+  @override
+  String get desktopPrinterHelpBody =>
+      'Most desktop receipt printers (Epson, Star, generic 58/80mm) accept ESC/POS over raw TCP. Enter the printer\'s IP address — the default port is 9100. Make sure the printer is on the same network as this computer.';
+
+  @override
+  String get barcodeScannerTitle => 'Scan Barcode';
+
+  @override
+  String get barcodeScannerUsbHint =>
+      'Plug a USB barcode scanner into your computer, then click in the field below and scan. The value will be detected automatically.';
+
+  @override
+  String get barcodeScannerFocusField => 'Scan here';
+
+  @override
+  String get barcodeScannerManualEntry => 'Type the barcode and press Enter.';
+
+  @override
+  String get barcodeScannerUnsupported =>
+      'Camera scanning is not available on this platform. Use a USB scanner or type the code manually.';
+
+  @override
+  String barcodeDetected(Object code) {
+    return 'Detected: $code';
+  }
+
+  @override
+  String get ocrUnsupportedOnPlatform =>
+      'On-device OCR is not available on this platform. Use a mobile device to scan receipts with the camera, or enter the details manually.';
+
+  @override
+  String ocrInitializeFailed(Object error) {
+    return 'OCR engine failed to start: $error';
+  }
+
+  @override
+  String get ocrDesktopHelpTitle => 'Receipt scanning';
+
+  @override
+  String get ocrDesktopHelpBody =>
+      'Pick a photo of the receipt — the on-device OCR engine extracts the text and matches it to the purchase fields. Use the crop tool to focus on a single line for higher accuracy.';
 }
