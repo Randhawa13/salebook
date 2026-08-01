@@ -46,19 +46,35 @@ jobs:
           # firebase_auth 5.2.0's Windows plugin fails to compile on MSVC
           # 14.3x+ (std::variant error in encodable_value.h). The package is
           # optional for Windows users — they can use the app fully offline.
-          # Strip it (and its registrant entry) from the generated plugin
-          # lists before invoking flutter build. Use grep -v instead of sed
-          # so we don't depend on GNU sed quirks on Windows runners.
-          grep -v 'firebase_auth' windows/flutter/generated_plugins.cmake \
-            > windows/flutter/generated_plugins.cmake.tmp \
-            && mv windows/flutter/generated_plugins.cmake.tmp \
-                  windows/flutter/generated_plugins.cmake
-          grep -v 'firebase_auth' windows/flutter/generated_plugin_registrant.cc \
-            > windows/flutter/generated_plugin_registrant.cc.tmp \
-            && mv windows/flutter/generated_plugin_registrant.cc.tmp \
-                  windows/flutter/generated_plugin_registrant.cc
-          echo '--- generated_plugins.cmake after strip ---'
-          cat windows/flutter/generated_plugins.cmake
+          #
+          # `flutter build` regenerates the generated plugin files from
+          # .dart_tool/package_config.json, so editing the cmake/cc files
+          # alone isn't enough — strip firebase_auth out of the package
+          # config AND the regenerated plugin files so the build never
+          # sees the offending plugin.
+          python - <<'PY'
+          import json, pathlib
+          cfg_path = pathlib.Path('.dart_tool/package_config.json')
+          data = json.loads(cfg_path.read_text())
+          before = len(data['packages'])
+          data['packages'] = [
+              p for p in data['packages']
+              if not p['name'].startswith('firebase_auth')
+          ]
+          data['generated'] = '2026-08-01T00:00:00.000000Z'
+          data['flutterRoot'] = data.get('flutterRoot', '')
+          cfg_path.write_text(json.dumps(data, indent=2))
+          print(f'package_config: {before} -> {len(data["packages"])} packages (firebase_auth removed)')
+          PY
+          # Belt and braces: also strip the regenerated cmake / cc files
+          # in case anything re-runs `flutter pub get` between steps.
+          for f in \
+            windows/flutter/generated_plugins.cmake \
+            windows/flutter/generated_plugin_registrant.cc; do
+            if [ -f "$f" ]; then
+              grep -v 'firebase_auth' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+            fi
+          done
           flutter build windows --release
 
       - name: Zip release
