@@ -47,13 +47,13 @@ jobs:
           # 14.3x+ (std::variant error in encodable_value.h). The package is
           # optional for Windows users — they can use the app fully offline.
           #
-          # `flutter build` regenerates the generated plugin files from
-          # .dart_tool/package_config.json, so editing the cmake/cc files
-          # alone isn't enough — strip firebase_auth out of the package
-          # config AND the regenerated plugin files so the build never
-          # sees the offending plugin.
+          # `flutter build` regenerates plugin metadata from
+          # .dart_tool/package_config.json and .flutter-plugins-dependencies,
+          # so editing the cmake/cc files alone is not enough — strip
+          # firebase_auth from every file the build uses to enumerate plugins.
           python - <<'PY'
           import json, pathlib
+          # 1. .dart_tool/package_config.json
           cfg_path = pathlib.Path('.dart_tool/package_config.json')
           data = json.loads(cfg_path.read_text())
           before = len(data['packages'])
@@ -61,13 +61,20 @@ jobs:
               p for p in data['packages']
               if not p['name'].startswith('firebase_auth')
           ]
-          data['generated'] = '2026-08-01T00:00:00.000000Z'
-          data['flutterRoot'] = data.get('flutterRoot', '')
           cfg_path.write_text(json.dumps(data, indent=2))
           print(f'package_config: {before} -> {len(data["packages"])} packages (firebase_auth removed)')
+
+          # 2. .flutter-plugins-dependencies (the source of truth for which
+          #    plugins each platform actually builds).
+          deps_path = pathlib.Path('.flutter-plugins-dependencies')
+          deps = json.loads(deps_path.read_text())
+          for platform in ('windows', 'macos', 'linux'):
+              plugins = deps.get('plugins', {}).get(platform, [])
+              plugins[:] = [p for p in plugins if p.get('name') != 'firebase_auth']
+          deps_path.write_text(json.dumps(deps, indent=2))
+          print('flutter-plugins-dependencies: firebase_auth removed')
           PY
-          # Belt and braces: also strip the regenerated cmake / cc files
-          # in case anything re-runs `flutter pub get` between steps.
+          # 3. Belt and braces — the regenerated cmake / cc files.
           for f in \
             windows/flutter/generated_plugins.cmake \
             windows/flutter/generated_plugin_registrant.cc; do
@@ -75,6 +82,8 @@ jobs:
               grep -v 'firebase_auth' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
             fi
           done
+          echo '--- generated_plugins.cmake after strip ---'
+          cat windows/flutter/generated_plugins.cmake
           flutter build windows --release
 
       - name: Zip release
