@@ -49,8 +49,8 @@ jobs:
         shell: bash
         run: |
           cd build/windows/x64/runner/Release
-          7z a ../../../../salebook-windows.zip . -mx=5
-          ls -la ../../../../salebook-windows.zip
+          7z a ../../../../../salebook-windows.zip . -mx=5
+          ls -la ../../../../../salebook-windows.zip
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
