@@ -41,17 +41,24 @@ jobs:
         run: flutter gen-l10n
 
       - name: Build Windows (release)
+        shell: bash
         run: |
           # firebase_auth 5.2.0's Windows plugin fails to compile on MSVC
           # 14.3x+ (std::variant error in encodable_value.h). The package is
           # optional for Windows users — they can use the app fully offline.
           # Strip it (and its registrant entry) from the generated plugin
-          # lists before invoking flutter build.
-          sed -i '/firebase_auth/d' windows/flutter/generated_plugins.cmake
-          sed -i '/firebase_auth/d' \
-            windows/flutter/generated_plugin_registrant.cc
-          sed -i 's/^list(APPEND FLUTTER_PLUGIN_LIST$/list(APPEND FLUTTER_PLUGIN_LIST/' \
-            windows/flutter/generated_plugins.cmake || true
+          # lists before invoking flutter build. Use grep -v instead of sed
+          # so we don't depend on GNU sed quirks on Windows runners.
+          grep -v 'firebase_auth' windows/flutter/generated_plugins.cmake \
+            > windows/flutter/generated_plugins.cmake.tmp \
+            && mv windows/flutter/generated_plugins.cmake.tmp \
+                  windows/flutter/generated_plugins.cmake
+          grep -v 'firebase_auth' windows/flutter/generated_plugin_registrant.cc \
+            > windows/flutter/generated_plugin_registrant.cc.tmp \
+            && mv windows/flutter/generated_plugin_registrant.cc.tmp \
+                  windows/flutter/generated_plugin_registrant.cc
+          echo '--- generated_plugins.cmake after strip ---'
+          cat windows/flutter/generated_plugins.cmake
           flutter build windows --release
 
       - name: Zip release
