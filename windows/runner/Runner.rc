@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.salebook.app" "\0"
-            VALUE "FileDescription", "salebook" "\0"
+            VALUE "CompanyName", "SaleBook" "\0"
+            VALUE "FileDescription", "SaleBook - GST Billing & Inventory" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "salebook" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 com.salebook.app. All rights reserved." "\0"
+            VALUE "InternalName", "SaleBook" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 SaleBook. All rights reserved." "\0"
             VALUE "OriginalFilename", "salebook.exe" "\0"
-            VALUE "ProductName", "salebook" "\0"
+            VALUE "ProductName", "SaleBook" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END
